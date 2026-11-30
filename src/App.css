@@ -1,0 +1,78 @@
+:root {
+  --ink: #1b2a4a;
+  --line: #3b6fd8;
+  font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+body { background: #ffffff; }
+
+.splash {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vh, 3rem);
+  padding: 16px;
+  overflow: hidden;
+}
+
+.globe {
+  width: min(56vmin, 360px);
+  height: auto;
+  filter: drop-shadow(0 18px 40px rgba(27, 42, 74, 0.12));
+}
+
+.globe .parallel,
+.globe .meridian,
+.globe .outline {
+  fill: none;
+  stroke: var(--line);
+  vector-effect: non-scaling-stroke;
+}
+
+.globe .parallel { stroke-width: 1; opacity: 0.45; }
+.globe .outline { stroke-width: 1.75; stroke: var(--ink); opacity: 0.85; }
+
+.globe .meridian {
+  stroke-width: 1.25;
+  transform-origin: 0 0;
+  animation: spin 24s linear infinite;
+}
+
+/* x = R·sin(λ): eased sweep across the front (bright), then back again (faint). */
+@keyframes spin {
+  0%     { transform: scaleX(-1); opacity: 0.9; animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  49.99% { opacity: 0.9; }
+  50%    { transform: scaleX(1);  opacity: 0.2; animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  99.99% { opacity: 0.2; }
+  100%   { transform: scaleX(-1); opacity: 0.9; }
+}
+
+.greeting {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+  opacity: 0;
+  animation: fade-in 0.8s ease-out 0.1s forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .globe .meridian { animation: none; }
+  .greeting { animation: none; opacity: 1; }
+}
